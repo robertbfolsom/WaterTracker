@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Water Grid</title>
+  <style>
+    .wrap { max-width: 700px; margin: 20px auto; padding: 0 12px; }
+    table { border-collapse: collapse; width: 100%; }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+      vertical-align: middle;
+      background: inherit;
+    }
+
+    th { font-weight: 800; background: #f5f5f5; }
+
+    input[type="checkbox"] { width: 18px; height: 18px; }
+
+    tr.section-start td { border-top: 6px solid #666 !important; }
+
+    tr[data-section="morning"] td { background: #f1f1f1; }
+    tr[data-section="afternoon"] td { background: #e3e3e3; }
+    tr[data-section="evening"] td { background: #d6d6d6; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <table aria-label="Water tracking grid">
+      <thead>
+        <tr>
+          <th>Full</th>
+          <th>Drinking</th>
+          <th>Empty</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr class="section-start" data-section="morning">
+          <td><input type="checkbox" data-row="1" data-col="1"></td>
+          <td><input type="checkbox" data-row="1" data-col="2"></td>
+          <td><input type="checkbox" data-row="1" data-col="3"></td>
+        </tr>
+        <tr data-section="morning">
+          <td><input type="checkbox" data-row="2" data-col="1"></td>
+          <td><input type="checkbox" data-row="2" data-col="2"></td>
+          <td><input type="checkbox" data-row="2" data-col="3"></td>
+        </tr>
+
+        <tr class="section-start" data-section="afternoon">
+          <td><input type="checkbox" data-row="3" data-col="1"></td>
+          <td><input type="checkbox" data-row="3" data-col="2"></td>
+          <td><input type="checkbox" data-row="3" data-col="3"></td>
+        </tr>
+        <tr data-section="afternoon">
+          <td><input type="checkbox" data-row="4" data-col="1"></td>
+          <td><input type="checkbox" data-row="4" data-col="2"></td>
+          <td><input type="checkbox" data-row="4" data-col="3"></td>
+        </tr>
+
+        <tr class="section-start" data-section="evening">
+          <td><input type="checkbox" data-row="5" data-col="1"></td>
+          <td><input type="checkbox" data-row="5" data-col="2"></td>
+          <td><input type="checkbox" data-row="5" data-col="3"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:16px;">
+      <button type="button" onclick="resetChecks()">Reset</button>
+    </div>
+  </div>
+
+  <script>
+    function resetChecks() {
+      // For every row: set "Full" (col 1) checked, others empty.
+      document.querySelectorAll('input[type="checkbox"][data-col]').forEach(cb => {
+        const col = cb.getAttribute('data-col');
+        cb.checked = (col === '1');
+      });
+    }
+
+    // Optional: initialize on page load
+    resetChecks();
+  </script>
+</body>
+</html>
